@@ -1,0 +1,58 @@
+<!-- <!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Read text file (XHR)</title>
+  <style>body{font-family:system-ui,Arial;padding:18px} pre{background:#f4f4f4;padding:10px;border-radius:6px}</style>
+</head>
+<body>
+  <h2>Read text file (XMLHttpRequest)</h2>
+  <button id="btn">Print file</button>
+  <pre id="out">Click the button to load file...</pre>
+
+  <script>
+    document.getElementById('btn').addEventListener('click', function () {
+      var xhr = new XMLHttpRequest();
+      xhr.open('GET', 'sample.txt', true);
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4) {
+          if (xhr.status >= 200 && xhr.status < 300) {
+            document.getElementById('out').textContent = xhr.responseText;
+          } else {
+            document.getElementById('out').textContent = 'Error: HTTP ' + xhr.status;
+          }
+        }
+      };
+      xhr.send();
+    });
+  </script>
+</body>
+</html> -->
+
+<html>
+    <head>
+        <title>Read File Using AJAX</title>
+        <style>
+
+        </style>
+    </head>
+    <body>
+        <button id="btn">Print</button>
+        <pre id="out" style="background-color: #f4f4f4; padding: 7px; border-radius: 6px;">Click on Print...</pre>
+    </body>
+    <script>
+        document.getElementById("btn").addEventListener("click", () => {
+            var xhr = new XMLHttpRequest();
+            xhr.open('GET', 'sample.txt', true);
+            xhr.onreadystatechange = () => {
+                if(xhr.readyState === 4){
+                    if(xhr.status === 200) {
+                        document.getElementById("out").textContent = xhr.responseText;
+                    }
+                }
+            };
+
+            xhr.send();
+        })
+    </script>
+</html>

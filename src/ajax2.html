@@ -1,0 +1,55 @@
+<html>
+<head>
+    <title>Read AJAX Tabular</title>
+    <style>
+        pre {
+            background-color: #f4f4f4;
+        }
+    </style>
+</head>
+<body>
+    <button id="btn">Print</button>
+    <pre id="out"></pre>
+
+    <script>
+        document.getElementById("btn").addEventListener("click", () => {
+
+            var xhr = new XMLHttpRequest();
+            xhr.open("GET", "contact.dat", true);
+
+            xhr.onreadystatechange = () => {
+
+                if (xhr.readyState === 4 && xhr.status === 200) {
+
+                    let text = xhr.responseText.trim();
+
+                    // ❌ WRONG: text.split("\/r?\n/")
+                    // ✅ RIGHT: split by newline using regex
+                    let lines = text.split(/\r?\n/);
+
+                    let html = "<table border='1' cellpadding='6'>" +
+                               "<tr><th>Srno</th><th>Name</th><th>Residence Number</th></tr>";
+
+                    for (let i = 0; i < lines.length; i++) {
+                        let cols = lines[i].split(",").map(s => s.trim());
+
+                        html += "<tr>";
+                        for (let j = 0; j < 3; j++) {
+                            html += "<td>" + cols[j] + "</td>";
+                        }
+                        html += "</tr>";
+                    }
+
+                    html += "</table>";
+
+                    // ❌ WRONG: textContent (prints raw HTML)
+                    // ✅ RIGHT: innerHTML (renders table)
+                    document.getElementById("out").innerHTML = html;
+                }
+            };
+
+            xhr.send();
+        });
+    </script>
+</body>
+</html>

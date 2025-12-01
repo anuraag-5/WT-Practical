@@ -1,0 +1,36 @@
+<html>
+    <head>
+        <title>Menu Driven - FileOps</title>
+    </head>
+    <body>
+        <form action="fileops.php" method="post">
+            <label for="filename">
+                Filename
+                <input type="text" name="filename" required>
+            </label>
+            <br>
+            <br>
+            <label for="type">
+                Type of File
+                <input type="radio" value="type" name="choice">
+            </label>
+            <br>
+            <label for="lastaccess">
+                Last access time of File
+                <input type="radio" value="lastaccess" name="choice">
+            </label>
+            <br>
+            <label for="size">
+                Size of File
+                <input type="radio" value="size" name="choice">
+            </label>
+            <br>
+            <label for="delete">
+                Delete File
+                <input type="radio" value="delete" name="choice">
+            </label>
+            <br>
+            <input type="submit" value="Submit">
+        </form>
+    </body>
+</html>

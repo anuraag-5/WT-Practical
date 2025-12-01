@@ -1,0 +1,40 @@
+<html>
+    <head>
+
+    </head>
+    <body>
+        <button id="btn">Print</button>
+        <pre id="out"></pre>
+    </body>
+    <script>
+        document.getElementById("btn").addEventListener("click", () => {
+            var xhr = new XMLHttpRequest();
+            xhr.open('GET', 'get_teachers.php', true);
+            xhr.onreadystatechange = () => {
+                if(xhr.readyState === 4 && xhr.status === 200){
+                    try {
+                        let data = JSON.parse(xhr.responseText);
+                        console.log(data);
+                        let html = "<table border='1' cellpadding='6'>" +
+                               "<tr><th>Tno</th><th>Name</th><th>Subject</th></tr>";
+                        for(let i = 0; i < data.length; i++){
+                            let t = data[i];
+                            html += "<tr>";
+                            html += "<td>" + t.tno + "</td>";
+                            html += "<td>" + t.name + "</td>";
+                            html += "<td>" + t.subject + "</td>";
+                            html += "</tr>";
+                        }
+
+                        html += "</table>";
+                        document.getElementById("out").innerHTML = html;
+                    } catch (error) {
+                        
+                    }
+                }
+            }
+
+            xhr.send();
+        })
+    </script>
+</html>
